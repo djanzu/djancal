@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Django Calendar</title>
+    {% load static %}
+</head>
+<body>
+    <h1>Debug Page</h1>
+    <p>静的ファイルの読み込みテスト</p>
+    
+    <div id="app">
+        <p>Vue.jsアプリケーションが読み込まれていません</p>
+    </div>
+    
+    <script>
+        console.log('Debug: スクリプト開始');
+        try {
+            import("{% static 'assets/main.js' %}")
+                .then(() => {
+                    console.log('Debug: Vue.jsアプリケーションが正常に読み込まれました');
+                })
+                .catch(error => {
+                    console.error('Debug: Vue.jsアプリケーションの読み込みに失敗:', error);
+                });
+        } catch (error) {
+            console.error('Debug: インポートエラー:', error);
+        }
+    </script>
+</body>
+</html>
